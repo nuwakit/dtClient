@@ -25,8 +25,10 @@
             android:layout_width="26dp"
             android:layout_height="26dp"
             android:layout_marginEnd="10dp"
+            android:background="@drawable/bg_icon_rounded"
+            android:clipToOutline="true"
             android:importantForAccessibility="no"
-            android:src="@drawable/ic_lgns" />
+            android:src="@mipmap/ic_launcher" />
 
         <!-- 标题 + 状态副标题：标题由 bindViews() 拼上版本号（随 build.gradle 的 versionName）；
              副标题由 refreshStatusSubtitle() 按「加载/同步/失败/运行中/就绪」切换 -->
@@ -236,6 +238,7 @@
         android:background="#FFFFFF"
         android:elevation="2dp">
 
+        <!-- 批量入场（主任务按钮，带运行态/停止键语义）：蓝色底 + 图标 -->
         <LinearLayout
             android:id="@+id/btn_batch_enter"
             android:layout_width="0dp"
@@ -256,13 +259,15 @@
                 android:id="@+id/tv_btn_enter_label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/common_btn_batch_enter"
+                android:maxLines="1"
+                android:text="@string/common_btn_batch_arena"
                 android:textColor="#ffffff"
                 android:textSize="13sp" />
         </LinearLayout>
 
         <View android:layout_width="4dp" android:layout_height="0dp" />
 
+        <!-- 批量领取竞技场奖励（主任务按钮，带运行态/停止键语义）：绿色底 + 图标 -->
         <LinearLayout
             android:id="@+id/btn_batch_claim"
             android:layout_width="0dp"
@@ -283,6 +288,7 @@
                 android:id="@+id/tv_btn_claim_label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:maxLines="1"
                 android:text="@string/common_btn_batch_claim"
                 android:textColor="#ffffff"
                 android:textSize="13sp" />
@@ -290,48 +296,16 @@
 
         <View android:layout_width="4dp" android:layout_height="0dp" />
 
-        <!-- 批量铸造（盟主令）：武林盟主风格——绛红鎏金渐变底 + 盟主令牌图标 + 鎏金文字。
-             不设 backgroundTint：MainActivity 记录的原始 tint 为 null，置灰靠 alpha、
-             恢复靠 setBackgroundTintList(null)（渐变自现），停止键纯色 tint 会盖住渐变仍可视 -->
+        <!-- 统收释放（批量领取共建释放，对标 wlClient「统收盟福」）：青色底 + 统收图标 -->
         <LinearLayout
-            android:id="@+id/btn_batch_mint"
+            android:id="@+id/btn_batch_vesting"
             android:layout_width="0dp"
             android:layout_height="40dp"
             android:layout_weight="1"
             android:orientation="horizontal"
             android:gravity="center"
-            android:background="@drawable/bg_btn_batch_mint"
-            android:clickable="true"
-            android:focusable="true">
-            <ImageView
-                android:layout_width="16dp"
-                android:layout_height="16dp"
-                android:src="@drawable/ic_mandate_token_svg"
-                android:layout_marginEnd="4dp" />
-            <TextView
-                android:id="@+id/tv_btn_mint_label"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:maxLines="1"
-                android:text="@string/common_btn_batch_mint"
-                android:textColor="#FFE082"
-                android:textSize="12sp"
-                android:textStyle="bold" />
-        </LinearLayout>
-
-        <View android:layout_width="4dp" android:layout_height="0dp" />
-
-        <!-- 统收盟福（批量领取福泽）：与铸造同风格——青绿鎏金渐变底 + 礼盒图标 + 鎏金文字。
-             不设 backgroundTint：停止置灰靠 alpha、恢复靠 setBackgroundTintList(null)，与铸造同套路。
-             原「完整流程」按钮已收入 ⋮ 菜单（日志管理下方） -->
-        <LinearLayout
-            android:id="@+id/btn_batch_fuze"
-            android:layout_width="0dp"
-            android:layout_height="40dp"
-            android:layout_weight="1"
-            android:orientation="horizontal"
-            android:gravity="center"
-            android:background="@drawable/bg_btn_batch_fuze"
+            android:background="@drawable/bg_btn_rounded"
+            android:backgroundTint="#00838F"
             android:clickable="true"
             android:focusable="true">
             <ImageView
@@ -340,14 +314,13 @@
                 android:src="@drawable/ic_fuze_svg"
                 android:layout_marginEnd="4dp" />
             <TextView
-                android:id="@+id/tv_btn_fuze_label"
+                android:id="@+id/tv_btn_vesting_label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:maxLines="1"
-                android:text="@string/common_btn_batch_fuze"
-                android:textColor="#FFE082"
-                android:textSize="12sp"
-                android:textStyle="bold" />
+                android:text="@string/common_btn_batch_vesting"
+                android:textColor="#ffffff"
+                android:textSize="13sp" />
         </LinearLayout>
     </LinearLayout>
 

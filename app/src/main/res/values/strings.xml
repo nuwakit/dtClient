@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">武林助手</string>
+    <string name="app_name">大唐助手</string>
 
     <!-- ══════════ 通用：按钮 ══════════ -->
     <string name="btn_ok">知道了</string>
@@ -29,8 +29,12 @@
     <string name="common_placeholder" translatable="false">--</string>
     <string name="common_ungrouped">未分组</string>
     <string name="common_count_fmt">%1$d 个</string>
+    <!-- 帅旗数双口径：当前有效(activeCountOf)/累计获得(bannerCountOf)。按“数值大的在后”排列：
+         累计≥有效，故有效在前、累计在后（如 12/15）；列标签已写「帅旗」，数值不重复字样，
+         采用与体力列同款的紧凑写法避免窄列折行。适配器侧用 Spannable 把前段有效数高亮 -->
+    <string name="account_banner_fmt" translatable="false">%1$d/%2$d</string>
     <string name="stats_group_count_fmt">%1$d 个账号</string>
-    <string name="stats_group_champion_fmt">%1$d 个冠军</string>
+    <string name="stats_group_champion_fmt">%1$d 个可入场</string>
     <string name="common_items_fmt">共 %1$d 条</string>
     <string name="common_total_fmt">共 %1$d 个</string>
     <string name="common_error">错误</string>
@@ -45,11 +49,14 @@
     <string name="play_mode_together">等齐再打</string>
 
     <!-- ══════════ 状态徽章 ══════════ -->
-    <string name="stats_status_full">已满</string>
-    <string name="stats_status_running">进行中</string>
+    <string name="stats_status_full">额度已满</string>
+    <string name="stats_status_running">已共建</string>
     <string name="stats_status_not_entered">未入场</string>
-    <string name="stats_status_champion">冠军</string>
-    <string name="stats_status_joined">已参赛</string>
+    <string name="stats_status_seated">已入座</string>
+    <string name="stats_status_queued">排队中</string>
+    <string name="stats_status_no_stamina">体力尽</string>
+    <string name="stats_status_champion">已结算</string>
+    <string name="stats_status_joined">已暂停</string>
     <string name="stats_status_unknown">未查到</string>
     <string name="daily_status_failed">失败</string>
     <string name="daily_status_normal">正常</string>
@@ -109,7 +116,7 @@
     <string name="account_loading_hint">账号数据加载中，请稍候再试</string>
     <string name="stats_load_failed_retry">统计加载失败，点此重试</string>
     <string name="stats_load_failed_hint">链上统计未加载成功，请点击汇总栏重试</string>
-    <string name="summary_enter_label_fmt">今日入场·%1$d 个</string>
+    <string name="summary_enter_label_fmt">地址·%1$d 个</string>
     <string name="no_enabled_key">没有启用的私钥，请先在私钥管理中启用</string>
     <string name="toast_op_failed_fmt">❌ %1$s</string>
 
@@ -128,10 +135,10 @@
     <string name="fund_master_info">主号信息</string>
     <string name="fund_master_balance_label">主号余额</string>
     <string name="fund_list_title">需要补齐到以下账号</string>
-    <string name="fund_balance_fmt">%1$s fLGNS</string>
-    <string name="fund_summary_fmt">共 %1$d 个账号 · 需转入合计 %2$s fLGNS</string>
-    <string name="fund_label_current_balance">当前余额 (fLGNS)</string>
-    <string name="fund_label_need_amount">本次充值 (fLGNS)</string>
+    <string name="fund_balance_fmt">%1$s FT</string>
+    <string name="fund_summary_fmt">共 %1$d 个账号 · 需转入合计 %2$s FT</string>
+    <string name="fund_label_current_balance">当前余额 (FT)</string>
+    <string name="fund_label_need_amount">本次充值 (FT)</string>
     <string name="fund_tag_sufficient">足额</string>
     <string name="fund_already_sufficient">已足额</string>
     <string name="fund_amount_plus_fmt">+%1$s</string>
@@ -246,19 +253,22 @@
     <string name="common_cd_add_group">添加分组</string>
     <string name="common_cd_drag_sort">拖拽排序</string>
     <string name="common_cd_expand_toggle">展开/折叠</string>
-    <string name="common_btn_batch_enter">批量入场</string>
+    <string name="common_btn_batch_enter">批量共建</string>
+    <string name="common_btn_batch_arena">批量入场</string>
     <string name="common_btn_batch_claim">批量领取</string>
-    <string name="common_btn_batch_mint">批量铸造</string>
-    <string name="common_btn_batch_fuze">统收盟福</string>
+    <string name="common_btn_batch_mint">批量充手续费</string>
+    <string name="common_btn_batch_fuze">批量共建</string>
+    <!-- 主界面第 3 个日常按钮（收取）：对标 wlClient「统收盟福」——凌烟阁为领取共建释放份额；一次性封顶的共建在共建管理页 -->
+    <string name="common_btn_batch_vesting">统收释放</string>
     <string name="common_btn_full_workflow">完整流程</string>
-    <!-- 运行中把「正在跑的那个按钮」换成停止键：点一下 = 打完当前这一圈再停，不会留下半轮锁仓 -->
+    <!-- 运行中把「正在跑的那个按钮」换成停止键：点一下 = 跑完当前这个号再停 -->
     <string name="common_btn_stop_after_round">停止</string>
     <string name="common_btn_stopping">停止中</string>
     <string name="common_label_running_log">运行日志</string>
-    <string name="common_label_today_enter">今日入场</string>
-    <string name="common_label_today_champion">今日冠军</string>
-    <string name="common_label_total_champion">累计冠军</string>
-    <string name="common_label_total_prize">累计收益</string>
+    <string name="common_label_today_enter">入场费(FT)</string>
+    <string name="common_label_today_champion">排队人数</string>
+    <string name="common_label_total_champion">FT总余额</string>
+    <string name="common_label_total_prize">赏功合计</string>
     <string name="common_label_total_battles">总场次</string>
     <string name="common_label_champion_count">冠军次数</string>
     <string name="common_label_win_rate">胜率</string>
@@ -270,7 +280,10 @@
     <string name="common_label_today_entered">今日已入场</string>
     <string name="common_label_reset_countdown">距离重置</string>
     <string name="common_label_balance_short">余额</string>
-    <string name="common_label_enter_short">入场</string>
+    <string name="common_label_enter_short">体力</string>
+    <string name="common_label_games_short">今日</string>
+    <string name="common_label_banner_short">帅旗</string>
+    <string name="common_label_rewards_short">赏功</string>
     <string name="common_tag_enterable">可入场</string>
     <string name="common_tag_syncing">同步中</string>
     <string name="common_col_time">时间</string>
@@ -315,7 +328,9 @@
     <string name="log_day_today">今天</string>
     <string name="log_day_yesterday">昨天</string>
     <!-- 日志类型徽章文案：与 task_log.log_type 的取值一一对应 -->
-    <string name="log_type_enter">入场</string>
+    <string name="log_type_enter">共建</string>
+    <string name="log_type_arena">入场</string>
+    <string name="log_type_forge">共建</string>
     <string name="log_type_claim">领取</string>
     <string name="log_type_fund">充值</string>
     <string name="log_type_gas">手续费</string>
@@ -332,19 +347,21 @@
     <string name="stats_overview_card_enter_stats_title">🎯 入场统计</string>
     <string name="stats_overview_section_asset_detail">💎 资产明细</string>
 
-    <!-- ══════════ 主界面账号行的待领小标签（甲子/擂台/师徒三类可领额度） ══════════ -->
-    <!-- 数字与标签同色，>0 用绿、=0 用灰，一眼能看出这个号有没有钱可领 -->
-    <string name="account_tag_jiazi_fmt">甲子 %1$s</string>
+    <!-- ══════════ 主界面账号行的赏功胶囊（擂台/帅旗/师承/封赏/宗门，对标官网赏功阁五 tab） ══════════ -->
+    <!-- 金额胶囊：可领 >0 绿、=0 灰，一眼看出这个号哪类赏功有得领 -->
     <string name="account_tag_arena_fmt">擂台 %1$s</string>
-    <string name="account_tag_lineage_fmt">师徒 %1$s</string>
-    <string name="account_tag_mint_fmt">盟主令 可铸%1$d/已铸%2$d/当前%3$d</string>
-    <string name="account_tag_fuze_fmt">福泽 待领%1$d枚·%2$s</string>
-    <!-- 待领胶囊占位文案：链上数据未回填/未查到时先占位显示，与详情页占位口径一致，不伪造 0 -->
-    <string name="account_tag_jiazi_ph">甲子 --</string>
+    <string name="account_tag_banner_fmt">帅旗 %1$s</string>
+    <string name="account_tag_lineage_fmt">师承 %1$s</string>
+    <string name="account_tag_stipend_fmt">封赏 %1$s</string>
+    <string name="account_tag_sect_fmt">宗门 %1$s</string>
+    <!-- 胶囊占位文案：链上数据未回填/未查到时先占位显示，不伪造 0 -->
     <string name="account_tag_arena_ph">擂台 --</string>
-    <string name="account_tag_lineage_ph">师徒 --</string>
-    <string name="account_tag_mint_ph">盟主令 --</string>
-    <string name="account_tag_fuze_ph">福泽 --</string>
+    <string name="account_tag_banner_ph">帅旗 --</string>
+    <string name="account_tag_lineage_ph">师承 --</string>
+    <string name="account_tag_stipend_ph">封赏 --</string>
+    <string name="account_tag_sect_ph">宗门 --</string>
+    <!-- 体力列格式：当前体力/每日上限（12），与 wlClient「入场 5/12」同构 -->
+    <string name="account_stamina_fmt">%1$d/%2$d</string>
     <!-- 行尾 › 的无障碍描述：读屏时代替纯图标，说明点击去向 -->
     <string name="account_row_open_detail">查看该账号详情</string>
 
@@ -358,19 +375,19 @@
     <string name="detail_btn_fuze">盟福</string>
     <string name="detail_refresh">刷新</string>
     <!-- 明细行标签：右侧数值在代码里回填，标签固定不变 -->
-    <string name="detail_label_wallet_balance">钱包余额 (fLGNS)</string>
-    <string name="detail_label_allowance">合约授权 (fLGNS)</string>
+    <string name="detail_label_wallet_balance">钱包余额 (FT)</string>
+    <string name="detail_label_allowance">合约授权 (FT)</string>
     <string name="detail_copied_toast">已复制到剪贴板</string>
     <string name="detail_label_entries_today">今日已入场</string>
     <string name="detail_label_entries_remaining">今日剩余入场</string>
     <!-- 「当前轮是否入座」已改成 KPI 右侧的状态胶囊，不再占一行，原标签串随之删除 -->
-    <string name="detail_label_in_match_deposit">赛中押金 (fLGNS)</string>
+    <string name="detail_label_in_match_deposit">赛中押金 (FT)</string>
     <string name="detail_label_next_fee_source">下一场门票来源</string>
     <string name="detail_label_battles">累计场次</string>
     <string name="detail_label_championships">累计冠军</string>
-    <string name="detail_label_jiazi_claimable">甲子可提 (fLGNS)</string>
-    <string name="detail_label_jiazi_released">甲子已释放 (fLGNS)</string>
-    <string name="detail_label_jiazi_granted">甲子累计发放 (fLGNS)</string>
+    <string name="detail_label_jiazi_claimable">甲子可提 (FT)</string>
+    <string name="detail_label_jiazi_released">甲子已释放 (FT)</string>
+    <string name="detail_label_jiazi_granted">甲子累计发放 (FT)</string>
     <string name="detail_label_mintable_count">盟主令 (可铸/已铸/当前)</string>
     <string name="detail_mintable_value_fmt">可铸 %1$d / 已铸 %2$d / 当前 %3$d</string>
     <!-- 江湖福泽四行（期数/截止/持有/待领）：口径与官网「我的盟主令」卡片一致，链路实证见 callFuzeSummary -->
@@ -380,10 +397,10 @@
     <string name="detail_label_fuze_held">当前持有</string>
     <string name="detail_fuze_held_value_fmt">%1$d 枚</string>
     <string name="detail_label_fuze_pending">待领福泽</string>
-    <string name="detail_fuze_pending_value_fmt">%1$d 枚 · %2$s fLGNS</string>
-    <string name="detail_label_arena_claimable">擂台可领 (fLGNS)</string>
-    <string name="detail_label_lineage_pending">师徒可领 (fLGNS)</string>
-    <string name="detail_label_prize">可抵门票奖金 (fLGNS)</string>
+    <string name="detail_fuze_pending_value_fmt">%1$d 枚 · %2$s FT</string>
+    <string name="detail_label_arena_claimable">擂台可领 (FT)</string>
+    <string name="detail_label_lineage_pending">师徒可领 (FT)</string>
+    <string name="detail_label_prize">可抵门票奖金 (FT)</string>
     <!-- 卡片内部分组小标题：把十来行明细拆成「资金 / 门票 / 累计 / 甲子」，避免平铺难扫读 -->
     <string name="detail_group_fund">资金</string>
     <string name="detail_group_fee">门票</string>
@@ -392,7 +409,7 @@
     <string name="detail_group_fuze">江湖福泽</string>
     <!-- KPI 数值的单位后缀：与数字同基线、小一号，不占标签位 -->
     <string name="detail_unit_match">场</string>
-    <string name="detail_unit_flgns">fLGNS</string>
+    <string name="detail_unit_flgns">FT</string>
     <string name="detail_seat_yes">已入座</string>
     <string name="detail_seat_no">未入座</string>
     <string name="detail_fee_from_prize">奖金抵扣</string>
@@ -431,10 +448,90 @@
     <string name="menu_view_log">查看日志(最新优先)</string>
     <string name="menu_header_sys_config">自动清除配置</string>
     <string name="menu_sys_schedule_setting">自动清除配置</string>
-    <string name="menu_header_enter_mode">竞技场入场模式</string>
-    <string name="menu_mode_flexible">能打就打(过滤不可执行账号)</string>
-    <string name="menu_mode_together">等齐再打(全部模拟通过才提交)</string>
-    <string name="menu_header_championship_stats">锦标赛统计</string>
-    <string name="menu_championship_stats">查看锦标赛统计</string>
+    <string name="menu_header_enter_mode">批量共建份数</string>
+    <string name="menu_mode_flexible">每号 500 fLGNS（最低线）</string>
+    <string name="menu_mode_together">每号份数在系统配置里调</string>
+    <string name="menu_header_championship_stats">共建总览</string>
+    <string name="menu_championship_stats">刷新共建统计</string>
+
+    <!-- ══════════ 批量共建（凌烟阁决·共建计划） ══════════ -->
+    <string name="forge_dialog_title">批量共建出资</string>
+    <string name="forge_dialog_units_label">每号份数（1 份 = 100 fLGNS）</string>
+    <string name="forge_dialog_units_hint_fmt">建议 %1$d~%2$d 份（500~5000 fLGNS，单笔必须 100 递增）</string>
+    <string name="forge_dialog_amount_preview_fmt">每号出资 %1$s fLGNS · 共 %2$d 个号 · 合计 %3$s fLGNS</string>
+    <string name="forge_btn_confirm">确认出资</string>
+    <string name="forge_err_units_range">份数必须在 %1$d~%2$d 之间</string>
+    <string name="forge_phase_closed">共建未开启或本期已满，本次不发交易</string>
+    <string name="forge_log_start">开始批量共建：每号 %1$s fLGNS，共 %2$d 个号</string>
+    <string name="forge_log_skip_quote">预检不通过，已跳过：%1$s</string>
+    <string name="forge_log_approve">第 1/2 步：授权 fLGNS 给共建合约</string>
+    <string name="forge_log_forging">第 2/2 步：出资 %1$s fLGNS</string>
+    <string name="forge_log_success">✅ 共建成功：%1$s fLGNS，tx=%2$s</string>
+    <string name="forge_log_already_max_allowance">授权额度已足够，跳过 approve</string>
+    <!-- quote 预检错误码→中文（与合约 funding.js 错误码表一致） -->
+    <string name="forge_err_not_open">合约未开启共建</string>
+    <string name="forge_err_paused">共建已暂停</string>
+    <string name="forge_err_finalized">本期已结算</string>
+    <string name="forge_err_zero">金额必须大于 0</string>
+    <string name="forge_err_step">金额不是 100 fLGNS 的整数倍</string>
+    <string name="forge_err_below_min">低于单笔下限 500</string>
+    <string name="forge_err_above_first_max">超过一期单笔上限 5000</string>
+    <string name="forge_err_above_remaining">超过本期剩余额度</string>
+    <string name="forge_err_balance">fLGNS 余额不足</string>
+    <string name="forge_err_allowance">合约授权额度不足</string>
+    <string name="forge_err_unknown">预检未通过（未知原因）</string>
+
+    <!-- ══════════ 批量竞技场入场（凌烟阁决·竞技场） ══════════ -->
+    <string name="arena_dialog_title">批量竞技场入场</string>
+    <string name="arena_dialog_desc_fmt">每个启用账号用自己的 FT 报名当前对局：&#10;• 入场费 %1$s FT/场，从钱包 FT 扣除&#10;• 授权不足会自动补（一次性 10000 FT 额度）&#10;• 有可领奖励的号优先用奖励抵扣入场费&#10;• 每日每号 12 场体力，入队后等 24 人满开赛&#10;• 已在队/已入座/体力用尽的号自动跳过&#10;&#10;本次共 %2$d 个启用账号</string>
+    <string name="arena_btn_confirm">确认入场</string>
+    <string name="arena_log_start">开始批量入场：共 %1$d 个号</string>
+    <string name="arena_log_success">✅ 入场成功，已入等待队列，tx=%1$s</string>
+
+    <!-- ══════════ 批量领取竞技场奖励（RewardLedger） ══════════ -->
+    <string name="menu_claim_arena">领取竞技场奖励</string>
+    <string name="claim_arena_dialog_title">批量领取竞技场奖励</string>
+    <string name="claim_arena_dialog_desc_fmt">逐号把 RewardLedger 里的竞技场奖励领进各号钱包（FT）：&#10;• 只对可领奖励 &gt; 0 的号发交易，无奖励自动跳过&#10;• 领取与开赛/入队状态无关，随时可领&#10;• 领过的奖励会从账本清零，重复跑不会重复领&#10;&#10;本次共 %1$d 个启用账号</string>
+    <string name="claim_arena_btn_confirm">确认领取</string>
+    <string name="claim_arena_log_start">开始批量领取竞技场奖励：共 %1$d 个号</string>
+    <string name="claim_arena_log_skip_none">无奖励可领，跳过</string>
+    <string name="claim_arena_log_query_fail">claimable 查询失败：%1$s</string>
+    <string name="claim_arena_log_success">✅ 已发起领取（预检时可领 %1$s FT），tx=%2$s</string>
+    <!-- 账号行余额不足提示条 -->
+    <string name="forge_hint_low_balance">fLGNS 余额不够本次共建，请先转入或降低份数</string>
+    <!-- 汇总栏共建口径 -->
+    <string name="forge_summary_accounts_fmt">%1$d/%2$d</string>
+    <string name="forge_toast_quoting">共建预检中…</string>
+
+    <!-- ══════════ 共建管理页（菜单新增入口，收纳批量共建 + 批量领取共建释放） ══════════ -->
+    <string name="menu_forge_manage">共建管理</string>
+    <string name="forge_manage_title">共建管理</string>
+    <!-- 两期进度卡：期数+额度固定，已募/剩余在代码里回填 -->
+    <string name="forge_manage_card_first">一期（额度 300 万 fLGNS）</string>
+    <string name="forge_manage_card_second">二期（额度 1000 万 fLGNS）</string>
+    <string name="forge_manage_raised_fmt">已募 %1$s fLGNS</string>
+    <string name="forge_manage_left_fmt">剩余 %1$s fLGNS</string>
+    <string name="forge_manage_contributors_fmt">%1$s 个共建账号</string>
+    <!-- 列表列头与状态 -->
+    <string name="forge_manage_col_first">一期出资</string>
+    <string name="forge_manage_col_second">二期出资</string>
+    <string name="forge_manage_col_share">份额(FT)</string>
+    <string name="forge_manage_col_claimed">已领</string>
+    <string name="forge_manage_col_claimable">可领</string>
+    <string name="forge_manage_querying">共建数据同步中…</string>
+    <string name="forge_manage_no_account">没有启用的账号，请先在私钥管理中启用</string>
+    <!-- 底部按钮 -->
+    <string name="forge_manage_btn_forge">批量共建</string>
+    <string name="forge_manage_btn_claim">批量领取释放</string>
+
+    <!-- ══════════ 批量领取共建释放（Vesting claim()） ══════════ -->
+    <string name="claim_vesting_dialog_title">批量领取共建释放</string>
+    <string name="claim_vesting_dialog_desc_fmt">逐号把 Vesting 合约里的共建释放领进各号钱包（FT）：&#10;• 1 fLGNS 出资 = 5 FT 份额，一期 180 天、二期 200 天释放完&#10;• 只对可领释放 &gt; 0 的号发交易，无释放自动跳过&#10;• 两期合并领取，领过的部分会清零，重复跑不会重复领&#10;&#10;本次共 %1$d 个启用账号</string>
+    <string name="claim_vesting_btn_confirm">确认领取</string>
+    <string name="claim_vesting_log_start">开始批量领取共建释放：共 %1$d 个号</string>
+    <string name="claim_vesting_log_skip_none">无可领释放，跳过</string>
+    <string name="claim_vesting_log_query_fail">claimable 查询失败：%1$s</string>
+    <string name="claim_vesting_log_claiming">领取共建释放 %1$s FT</string>
+    <string name="claim_vesting_log_success">✅ 已发起领取（预检时可领 %1$s FT），tx=%2$s</string>
 
 </resources>

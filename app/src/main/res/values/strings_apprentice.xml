@@ -73,6 +73,12 @@
     <string name="apprentice_row_state_other">已拜他人</string>
     <string name="apprentice_row_state_query_fail">查询失败</string>
     <string name="btn_apprentice_confirm">开始拜师</string>
+
+    <!-- 链上动作预留入口（funtang bind/masterOf 待确认，仅 UI 框架，不发交易） -->
+    <string name="apprentice_guardrail_title">拜师入口待接入</string>
+    <string name="apprentice_guardrail_msg">funtang 拜师合约函数(bind)待确认，当前仅保留入口，不会发起链上交易</string>
+    <string name="apprentice_state_unknown">待确认</string>
+    <string name="apprentice_row_state_unknown">状态待确认</string>
     <string name="apprentice_nothing_to_bind">所有门徒都已拜入本师门下，无需重复拜师</string>
     <string name="apprentice_result_title">拜师结果</string>
     <string name="apprentice_done_fmt">拜师完成：成功 %1$d 笔，跳过 %2$d 笔，失败 %3$d 笔</string>

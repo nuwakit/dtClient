@@ -18,6 +18,9 @@
     <string name="main_status_ready">%1$d/%2$d 账号已启用</string>
     <string name="main_status_failed">链上数据获取失败 · 点汇总卡片重试</string>
     <string name="main_status_running">任务执行中，请勿退出</string>
+    <!-- 领取任务（齿轮菜单入口）没有主屏停止键：副标题兼作停止键，两态文案明确可点 -->
+    <string name="main_status_claim_running">批量领取进行中 · 点此停止</string>
+    <string name="main_status_claim_stopping">已请求停止，当前号领完即停</string>
     <!-- 会话已锁定：副标题兼作解锁入口，点一下就地输密码，不需要重启 App -->
     <string name="main_status_locked">已锁定 · 点此输入密码解锁</string>
 

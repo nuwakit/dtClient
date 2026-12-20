@@ -12,7 +12,7 @@
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
-        android:icon="@drawable/ic_lgns"
+        android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
@@ -54,21 +54,9 @@
             android:label="运行日志" />
 
         <activity
-            android:name=".ui.activity.ChampionshipStatsActivity"
-            android:exported="false"
-            android:label="锦标赛统计" />
-
-        <activity
-            android:name=".ui.activity.AccountDetailActivity"
-            android:exported="false"
-            android:label="@string/common_title_account_detail" />
-
-        <activity
             android:name=".ui.activity.AutoClearConfigActivity"
             android:exported="false"
             android:label="自动清除配置" />
-
-        <activity android:name=".ui.activity.BatchFundConfirmActivity" />
 
         <activity
             android:name=".ui.activity.AddressManageActivity"
@@ -86,64 +74,49 @@
             android:label="批量充值手续费" />
 
         <activity
+            android:name=".ui.activity.BatchRechargeActivity"
+            android:exported="false"
+            android:label="批量充值" />
+
+        <activity
+            android:name=".ui.activity.CollectPayerManageActivity"
+            android:exported="false"
+            android:label="归集支付方" />
+
+        <activity
+            android:name=".ui.activity.CollectAddressManageActivity"
+            android:exported="false"
+            android:label="归集接收方" />
+
+        <activity
+            android:name=".ui.activity.BatchCollectActivity"
+            android:exported="false"
+            android:label="批量归集" />
+
+        <activity
+            android:name=".ui.activity.DiscipleManageActivity"
+            android:exported="false"
+            android:label="门徒管理" />
+
+        <activity
+            android:name=".ui.activity.MasterManageActivity"
+            android:exported="false"
+            android:label="师傅管理" />
+
+        <activity
+            android:name=".ui.activity.BatchApprenticeActivity"
+            android:exported="false"
+            android:label="批量拜师" />
+
+        <activity
             android:name=".ui.activity.BatchTransferActivity"
             android:exported="false"
             android:label="批量转账" />
 
         <activity
-            android:name=".ui.activity.CollectPayerManageActivity"
+            android:name=".ui.activity.ForgeManageActivity"
             android:exported="false"
-            android:label="@string/title_collect_payer_manage" />
-
-        <activity
-            android:name=".ui.activity.CollectAddressManageActivity"
-            android:exported="false"
-            android:label="@string/title_collect_address_manage" />
-
-        <activity
-            android:name=".ui.activity.BatchCollectActivity"
-            android:exported="false"
-            android:label="@string/title_batch_collect" />
-
-        <activity
-            android:name=".ui.activity.DiscipleManageActivity"
-            android:exported="false"
-            android:label="@string/title_disciple_manage" />
-
-        <activity
-            android:name=".ui.activity.MasterManageActivity"
-            android:exported="false"
-            android:label="@string/title_master_manage" />
-
-        <activity
-            android:name=".ui.activity.MasterDiscipleStatsActivity"
-            android:exported="false"
-            android:label="@string/master_stats_title" />
-
-        <activity
-            android:name=".ui.activity.BatchApprenticeActivity"
-            android:exported="false"
-            android:label="@string/title_batch_apprentice" />
-
-        <activity
-            android:name=".ui.activity.MandatePayerManageActivity"
-            android:exported="false"
-            android:label="@string/title_mandate_payer_manage" />
-
-        <activity
-            android:name=".ui.activity.MandateReceiverManageActivity"
-            android:exported="false"
-            android:label="@string/title_mandate_receiver_manage" />
-
-        <activity
-            android:name=".ui.activity.BatchMandateActivity"
-            android:exported="false"
-            android:label="@string/title_batch_mandate" />
-
-        <activity
-            android:name=".ui.activity.MandateStatsActivity"
-            android:exported="false"
-            android:label="@string/title_mandate_stats" />
+            android:label="@string/forge_manage_title" />
 
         <activity
             android:name=".ui.activity.TransferListActivity"

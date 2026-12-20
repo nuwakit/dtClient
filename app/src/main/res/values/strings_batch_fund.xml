@@ -18,7 +18,7 @@
     <string name="fund_master_payer_pill">支付方</string>
     <string name="fund_master_transfer_hint">资金转出账户</string>
     <string name="fund_balance_short">余额</string>
-    <string name="fund_master_insufficient_fmt">主号余额不足：还差 %1$s fLGNS，转账可能失败</string>
+    <string name="fund_master_insufficient_fmt">主号余额不足：还差 %1$s FT，转账可能失败</string>
     <string name="fund_detail_title">充值明细</string>
     <string name="fund_detail_count_fmt">共 %1$d 个账户</string>
     <string name="fund_item_balance_fmt">当前 %1$s</string>
@@ -29,4 +29,35 @@
     <string name="fund_progress_pill_fmt">%1$d / %2$d</string>
     <!-- 降级通道：RPC 全挂时余额改由 Blockscout 浏览器查得 -->
     <string name="fund_degraded_tip">⚠ RPC 节点暂不可达，余额来自官方浏览器备用通道，数值可信但可能滞后几分钟；转账仍会等节点恢复后才能执行</string>
+
+    <!-- 批量充值（FT）：与批量充值手续费同构，币种换成游戏通证 FT -->
+    <string name="recharge_unit">FT</string>
+    <string name="recharge_total_label">合计还需补入</string>
+    <string name="recharge_total_value_fmt">%1$s FT</string>
+    <string name="recharge_footer_fmt">需充值 %1$d 笔 · 合计 %2$s FT</string>
+    <string name="recharge_need_fmt">+%1$s FT</string>
+    <string name="recharge_enough">余额已够</string>
+    <string name="recharge_payer_label">出资主号</string>
+    <string name="recharge_payer_balance_fmt">主号 FT %1$s</string>
+    <string name="recharge_row_edit">修改本行目标</string>
+    <string name="recharge_detail_title">账号明细</string>
+    <string name="recharge_default_line_fmt">默认每号 %1$s FT</string>
+    <string name="recharge_detail_count_fmt">共 %1$d 个启用账号</string>
+    <string name="recharge_balance_fmt">当前 %1$s FT</string>
+    <string name="recharge_default_title">默认充值目标</string>
+    <string name="recharge_default_msg">游戏通证是 FT。默认目标来自系统配置「批量充值目标」；修改后，未手动改过的行都按此值重算</string>
+    <string name="recharge_default_saved_fmt">默认目标已设为 %1$s FT</string>
+    <string name="recharge_edit_title">修改本行目标</string>
+    <string name="recharge_edit_msg_fmt">账号 %1$s · 目标 %2$s FT，留空则恢复默认</string>
+    <string name="recharge_progress_fmt">已查询 %1$d/%2$d</string>
+    <string name="recharge_no_account">没有可充值的账号，请先在私钥管理启用账号</string>
+    <string name="recharge_err_amount">请输入大于 0 的金额（最多 18 位小数）</string>
+    <string name="recharge_master_insufficient_fmt">主号 FT 还差 %1$s，转账可能失败</string>
+    <string name="recharge_fail_title">充值未执行</string>
+    <string name="recharge_result_title">充值完成</string>
+    <string name="recharge_done_fmt">成功 %1$d 笔，失败 %2$d 笔</string>
+    <string name="btn_recharge_confirm">确认充值</string>
+    <string name="cd_recharge_default">设置默认充值目标（FT）</string>
+    <string name="recharge_target_info_title">充值目标说明</string>
+    <string name="recharge_target_info_body">目标金额在系统配置页的「批量充值目标」里改，默认 100 FT（入场门票 90 FT 向上取整留余量）。\n本页只补「目标 − 当前余额」的差额，余额已够的账号自动跳过；每行也可以单独改目标。\n出资方是私钥管理的主号，网络费（DAI）另从主号扣除，请保证主号两种币都够用。</string>
 </resources>

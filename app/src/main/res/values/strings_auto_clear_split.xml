@@ -37,5 +37,17 @@
     <string name="auto_clear_tv_auto_replenish_label">自动补币</string>
     <string name="auto_clear_auto_replenish_desc">批量入场前，自动把 fLGNS 不够本次门票的号从主号补齐（补多少看「补币模式」：单场足额补到 100，多场足额按连打场数预留）</string>
 
+    <!--
+        批量充值 / 归集卡片（对应 FuntangConfig.fundTarget / collectThreshold）：
+        接在批量转账卡片下面，两个金额都按 FT 枚数填，非正数保存时拦下。
+    -->
+    <string name="auto_clear_tv_fund_target_label">批量充值目标</string>
+    <string name="auto_clear_tv_collect_threshold_label">归集阈值</string>
+    <string name="auto_clear_amount_unit">FT</string>
+    <string name="auto_clear_fund_target_desc">批量充值把每个启用账号从主号补到此目标（差额式）；入场门票 90 FT，默认 100 留余量</string>
+    <string name="auto_clear_collect_threshold_desc">批量归集只转支付方 FT 余额超出此阈值的部分到主接收方</string>
+    <string name="err_fund_target_positive">批量充值目标需为大于 0 的数字（FT）</string>
+    <string name="err_collect_threshold_positive">归集阈值需为大于 0 的数字（FT）</string>
+
     <string name="auto_clear_desc_note_v2">说明：&#10;• 私钥：到达设定时长后，打开 APP 时立即清空全部私钥，需重新添加才能使用&#10;• 日志：默认已启用并保留最近 1 天，到达设定时长后仅删除早于该时长的旧日志&#10;• 受系统省电与后台限制，清理可能延迟，重新打开 APP 会立即校验&#10;• 建议私钥间隔设置 15 分钟以上，日志间隔按需设置</string>
 </resources>

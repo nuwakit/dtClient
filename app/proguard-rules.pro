@@ -47,4 +47,4 @@
 -dontwarn software.amazon.awssdk.**
 
 # 批量任务的断点状态靠 Gson 读写 SP：字段被改名后进度恢复会静默读出 null
--keep class com.lgns.task.TaskAccountState { *; }
+-keep class com.dt.task.TaskAccountState { *; }

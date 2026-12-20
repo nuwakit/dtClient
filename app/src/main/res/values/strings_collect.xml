@@ -50,12 +50,12 @@
 
     <!-- 归集阈值 -->
     <string name="collect_threshold_title">归集阈值</string>
-    <string name="collect_threshold_subtitle">支付方 fLGNS 余额超过阈值的部分，批量归集时转入主接收方</string>
-    <string name="collect_threshold_label">阈值（fLGNS）</string>
+    <string name="collect_threshold_subtitle">支付方 FT 余额超过阈值的部分，批量归集时转入主接收方</string>
+    <string name="collect_threshold_label">阈值（FT）</string>
     <string name="collect_threshold_default_hint">默认 100</string>
     <string name="collect_threshold_saved">阈值已保存</string>
     <string name="collect_threshold_err_empty">阈值不能为空</string>
-    <string name="collect_summary_line_fmt">阈值 %1$s fLGNS：启用的支付方余额超出部分将归集到主接收方</string>
+    <string name="collect_summary_line_fmt">阈值 %1$s FT：启用的支付方余额超出部分将归集到主接收方</string>
 
     <!-- 批量归集页 -->
     <string name="collect_receiver_label">主接收方</string>
@@ -66,7 +66,7 @@
     <string name="collect_threshold_short">归集阈值</string>
     <string name="collect_total_short">预计归集</string>
     <string name="collect_state_loading_title">正在准备归集清单</string>
-    <string name="collect_state_loading_msg">读取名单并查询各支付方 fLGNS 余额…</string>
+    <string name="collect_state_loading_msg">读取名单并查询各支付方 FT 余额…</string>
     <string name="collect_state_empty_title">暂无可归集的支付方</string>
     <string name="collect_state_empty_msg">请先到「归集支付方」导入私钥并启用账号</string>
     <string name="collect_go_payer">去导入支付方</string>
@@ -74,8 +74,8 @@
     <string name="collect_detail_count_fmt">%1$d 个支付方 · 超阈值 %2$d 个</string>
     <string name="collect_running">归集中…</string>
     <string name="collect_querying">查询中…</string>
-    <string name="collect_row_balance_fmt">余额 %1$s fLGNS</string>
-    <string name="collect_row_excess_fmt">归集 %1$s fLGNS</string>
+    <string name="collect_row_balance_fmt">余额 %1$s FT</string>
+    <string name="collect_row_excess_fmt">归集 %1$s FT</string>
     <string name="collect_row_no_excess">未超阈值</string>
     <string name="btn_collect_confirm">开始归集</string>
     <string name="collect_no_excess">所有支付方余额都未超过阈值，无可归集金额</string>
