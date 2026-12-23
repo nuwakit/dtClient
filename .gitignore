@@ -1,12 +1,7 @@
 *.iml
 .gradle
 /local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
+/.idea/
 .DS_Store
 /build
 /captures
@@ -25,7 +20,6 @@ docs/mint-guide/ui_*.xml
 /AGENTS.md
 /.qoder/
 /.qoderignore
-/.idea/MarsCodeWorkspaceAppSettings.xml
 
 # 一次性诊断脚本与产物，不入库（保持 git status 的 ?? 列表长期为空，
 # 这样新建的功能文件一旦漏 add 就会立刻显眼）

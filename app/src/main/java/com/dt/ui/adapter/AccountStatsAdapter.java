@@ -25,7 +25,7 @@ import java.util.Map;
  * 账号统计列表适配器：把「分组头 + 账号行」摊平成单列表，分组头负责折叠/展开。
  *
  * <p>口径为凌烟阁竞技场（对标 wlClient 主界面的「地址 + 胶囊」模式）：一行展示某地址的
- * FT 余额、体力（每日 12）、今日局数、帅旗数与赏功合计，胶囊为赏功阁五类可领
+ * FT 余额、体力（上限=12+帅旗加成，动态）、今日局数、帅旗数与赏功合计，胶囊为赏功阁五类可领
  * （擂台/帅旗/师承/封赏/宗门），数据源是竞技场与各奖励账本的只读查询（{@code fetchPreview}
  * + 赏功账本 eth_call），全部直连链上、无后端依赖。共建数据不在此列表展示，归「共建管理」页。</p>
  *
@@ -121,6 +121,10 @@ public class AccountStatsAdapter extends RecyclerView.Adapter<RecyclerView.ViewH
         public BigInteger stipendClaimable;
         /** 宗门大奖可领（SectLedger {@code sectClaimableOf}，wei） */
         public BigInteger sectClaimable;
+        /** DAI（Gas 币）余额（wei）；null = 本轮没查到，不参与入场判定 */
+        public BigInteger gasTokenBalance;
+        /** 一次入场最坏情况两笔的网络费上限开销（DAI wei，全局 gasPrice 口径，所有行同值） */
+        public BigInteger needGas;
         /** 所属分组名，用于按组折叠与上色 */
         public String groupNo;
         /** 链上查询是否已对这行跑完：没跑完前胶囊统一占位，避免半屏混合态 */
@@ -158,6 +162,9 @@ public class AccountStatsAdapter extends RecyclerView.Adapter<RecyclerView.ViewH
             p.ftBalance = ftBalance != null ? ftBalance : BigInteger.ZERO;
             p.ftAllowance = ftAllowance != null ? ftAllowance : BigInteger.ZERO;
             p.arenaClaimable = arenaClaimable != null ? arenaClaimable : BigInteger.ZERO;
+            // DAI 网络费口径：没查到（null）就留空不判，避免 RPC 抖动把行误标成缺 DAI
+            p.gasTokenBalance = gasTokenBalance;
+            p.needGas = needGas;
             return ArenaContractApi.previewJoin(p);
         }
 
@@ -472,12 +479,12 @@ public class AccountStatsAdapter extends RecyclerView.Adapter<RecyclerView.ViewH
         private void bindValues(AccountStatsItem item) {
             android.content.Context ctx = itemView.getContext();
             tvBalance.setText(formatToken(item.ftBalance));
-            // 体力：X/12，与 wlClient「入场 5/12」同构；没查到显占位
+            // 体力：X/上限，上限随有效帅旗动态（12+round(√有效旗×0.8)），避免「13/12」这类超出固定值的误导显示；没查到显占位
             if (item.stamina == null) {
                 tvStamina.setText(R.string.common_placeholder);
             } else {
                 tvStamina.setText(ctx.getString(R.string.account_stamina_fmt,
-                        item.stamina.intValue(), FuntangConfig.ARENA_DAILY_STAMINA));
+                        item.stamina.intValue(), dailyStaminaCap(item.bannerActiveCount)));
             }
             // 今日局数（BannerLedger.gamesPlayedOnDayOf，相对 day 口径）；没查到显占位
             if (item.gamesToday == null) {
@@ -508,6 +515,19 @@ public class AccountStatsAdapter extends RecyclerView.Adapter<RecyclerView.ViewH
             }
             // 赏功合计：擂台/帅旗/师承/封赏/宗门五类可领之和
             tvRewards.setText(formatToken(item.totalClaimable()));
+        }
+
+        /**
+         * 每日体力上限（凌烟阁决口径）：{@code 12 + round(√未释放帅旗数 × 0.8)}。
+         *
+         * <p>依据官方阁规；「未释放帅旗」取当前有效帅旗 {@code activeCountOf}，未回填（null）
+         * 按 0、退化为固定 12。与官网名帖显示的体力上限同口径，修掉此前把分母写死 12 导致的
+         * 「13/12」误导显示（本号 1 面有效旗 → 12+round(0.8)=13）。</p>
+         */
+        private static int dailyStaminaCap(BigInteger activeBanners) {
+            long active = activeBanners == null ? 0L : Math.max(0L, activeBanners.longValue());
+            int bonus = (int) Math.round(Math.sqrt((double) active) * 0.8d);
+            return FuntangConfig.ARENA_DAILY_STAMINA + bonus;
         }
 
         private String formatToken(BigInteger wei) {

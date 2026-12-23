@@ -189,7 +189,7 @@ public class FuntangConfig {
      * 写操作不经过本池，批量任务的入参走 {@code getEnabledKeyItems()}（真实清单）。</p>
      */
     public static final String[] DEBUG_FIXED_ADDRs = {
-            ""
+            "0x33A8616B358bb238263896b9d8bFA715aa0F2736"
     };
 
     /**

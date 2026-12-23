@@ -1372,8 +1372,8 @@ public class MainActivity extends BaseActivity implements TaskLogCallback {
     /**
      * 链上统计回填（逐地址预检快照 + 赏功五类查询，一波分片查询）。
      *
-     * <p>全局位（暂停/开赛时间/入场费/排队人数/奖励纪元首日/最新块时间戳）只查一次，
-     * 随后每地址一次 {@code fetchPreview}（体力/队列/入座/FT 余额/授权/擂台可领）+ 赏功四类
+     * <p>全局位（暂停/开赛时间/入场费/排队人数/奖励纪元首日/最新块时间戳/gasPrice）只查一次，
+     * 随后每地址一次 {@code fetchPreview}（体力/队列/入座/FT 余额/授权/擂台可领，附 DAI 网络费）+ 赏功四类
      * （帅旗/师承/封赏/宗门）+ 今日局数/帅旗数，按 {@code STATS_CHUNK_SIZE} 分批，
      * 每片回来立即回填并刷新汇总，首片到达就放开按钮，地址多时不用等到底。</p>
      *
@@ -1459,6 +1459,10 @@ public class MainActivity extends BaseActivity implements TaskLogCallback {
                 }
                 final long relDay = Math.max(0L,
                         blockTs.divide(BigInteger.valueOf(86400L)).subtract(genesisDayTask).longValue());
+                // 全局 gasPrice：每号预检据此算「approve + joinGame 两笔」的 DAI 网络费上限，
+                // 与入场任务同口径；查失败按 null（DAI 不参与判定，不把行误标成缺网络费）
+                final BigInteger statsGasPrice =
+                        Web3AndroidUtil.rpcGasPriceQuietly(web3j);
 
                 // 逐地址预检快照 + 赏功五类查询、分片回填；首片回来就放开按钮，
                 // 地址多时用户不必盯着“同步中”等到底
@@ -1470,7 +1474,7 @@ public class MainActivity extends BaseActivity implements TaskLogCallback {
                     for (String addr : slice) {
                         try {
                             part.put(addr, ArenaContractApi.fetchPreview(
-                                    web3j, addr, pausedTask, vestingStartTask));
+                                    web3j, addr, pausedTask, vestingStartTask, statsGasPrice));
                             rewardPart.put(addr, fetchRewardSnapshot(web3j, addr, relDay));
                         } catch (Exception ignore) {
                             // 单地址预检失败不进 map：下方统一标 unknown，不伪造 0
@@ -1616,6 +1620,9 @@ public class MainActivity extends BaseActivity implements TaskLogCallback {
                     it.vestingStartTime = p.vestingStartTime;
                     it.waitingCount = waitingCount;
                     it.entryFee = entryFee;
+                    // DAI 网络费两项随快照带回：没查到保持 null，joinable() 不参与判定
+                    it.gasTokenBalance = p.gasTokenBalance;
+                    it.needGas = p.needGas;
                     if (r != null) {
                         it.mineClaimable = r.mineClaimable;
                         it.bannerCount = r.bannerCount;

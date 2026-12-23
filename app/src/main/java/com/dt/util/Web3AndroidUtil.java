@@ -123,6 +123,19 @@ public class Web3AndroidUtil {
     }
 
     /**
+     * 静默取链上原始 gasPrice（不上浮）：只供展示/预检算网络费口径用，
+     * 查询失败返回 null 由调用方自行降级，不重试不抛——不值得为它拖垮整轮统计。
+     */
+    public static BigInteger rpcGasPriceQuietly(Web3j web3j) {
+        try {
+            return web3j.ethGasPrice().send().getGasPrice();
+        } catch (Exception e) {
+            Log.w("RPC_GAS", "gasPrice 查询失败：" + safeMessage(e));
+            return null;
+        }
+    }
+
+    /**
      * 估算 gas 并上浮 20%。
      *
      * <p>估算失败时把 from/to/节点/原因一起打进 logcat 再抛：这种失败常见于

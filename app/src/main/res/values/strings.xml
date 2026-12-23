@@ -360,7 +360,7 @@
     <string name="account_tag_lineage_ph">师承 --</string>
     <string name="account_tag_stipend_ph">封赏 --</string>
     <string name="account_tag_sect_ph">宗门 --</string>
-    <!-- 体力列格式：当前体力/每日上限（12），与 wlClient「入场 5/12」同构 -->
+    <!-- 体力列格式：当前体力/每日上限；上限动态=12+round(√有效帅旗×0.8)，由适配器 dailyStaminaCap 算好传入 -->
     <string name="account_stamina_fmt">%1$d/%2$d</string>
     <!-- 行尾 › 的无障碍描述：读屏时代替纯图标，说明点击去向 -->
     <string name="account_row_open_detail">查看该账号详情</string>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 主界面标题栏 Logo 的圆角裁剪背景：配合 android:clipToOutline="true" 把方形大唐图标裁成圆角矩形。
+     solid 颜色仅用于提供 outline，实际显示内容由 ImageView 的 src 覆盖。 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="6dp" />
+    <solid android:color="#FF8E1B20" />
+</shape>
